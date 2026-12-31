@@ -21,15 +21,10 @@ PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay \
-    vendor/omni/overlay/CarrierConfig
+    $(LOCAL_PATH)/overlay
 
 PRODUCT_PACKAGES += \
-    FrameworksResOverlay \
-    OmniRomResInternalOverlay
-
-# VNDK
-PRODUCT_EXTRA_VNDK_VERSIONS := 30
+    FrameworksResOverlay
 
 # A/B
 AB_OTA_UPDATER := true
@@ -43,22 +38,12 @@ AB_OTA_PARTITIONS += \
 
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
-    POSTINSTALL_PATH_system=system/bin/omnipreopt_script \
+    POSTINSTALL_PATH_system=system/bin/otapreopt_script \
     FILESYSTEM_TYPE_system=ext4 \
     POSTINSTALL_OPTIONAL_system=true
 
 PRODUCT_PACKAGES += \
-    omnipreopt_script
-
-# Android Auto for Wireless
-ifeq ($(ROM_BUILDTYPE),$(filter $(ROM_BUILDTYPE),GAPPS))
-PRODUCT_PACKAGES += \
-    AndroidAutoStub
-endif
-
-# ANT+
-PRODUCT_PACKAGES += \
-    AntHalService
+    otapreopt_script
 
 # Api
 PRODUCT_SHIPPING_API_LEVEL := 28
@@ -112,41 +97,24 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.cas@1.2
 
-# Charger images
-PRODUCT_PACKAGES += \
-    omni_charger_res_images \
-    animation.txt \
-    font_charger.png
-
 # Display
 PRODUCT_PACKAGES += \
-    android.hardware.memtrack@1.0-impl \
-    android.hardware.memtrack@1.0-service \
-    libion \
-    libtinyalsa \
-    libtinyxml2 \
     android.hardware.graphics.composer@2.4-service \
     android.hardware.graphics.mapper@3.0-impl-qti-display \
     android.hardware.graphics.mapper@4.0-impl-qti-display \
-    android.hardware.memtrack@1.0-impl \
-    android.hardware.memtrack@1.0-service \
-    gralloc.msmnile \
-    hwcomposer.msmnile \
-    lights.msmnile \
-    libdisplaydebug \
-    libqdutils \
-    libsdmcore \
-    libsdmutils \
+    gralloc.qcom \
+    hwcomposer.qcom \
+    libion \
+    libtinyalsa \
+    libtinyxml2 \
     libvulkan \
-    vendor.qti.hardware.display.allocator-service
+    vendor.qti.hardware.display.allocator-service \
+    vendor.qti.hardware.memtrack-service
 
-$(call inherit-product, vendor/qcom/opensource/display/config/display-product-vendor.mk)
-$(call inherit-product, vendor/qcom/opensource/commonsys/display/config/display-product-commonsys.mk)
-$(call inherit-product, vendor/qcom/opensource/commonsys-intf/display/config/display-interfaces-product.mk)
-$(call inherit-product, vendor/qcom/opensource/commonsys-intf/display/config/display-product-system.mk)
+$(call soong_config_set,qtidisplay,drmpp,true)
+$(call soong_config_set,qtidisplay,gralloc4,true)
 
 -include hardware/qcom-caf/sm8150/display/config/display-board.mk
--include hardware/qcom-caf/sm8150/display/config/display-product.mk
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -191,9 +159,7 @@ PRODUCT_PACKAGES += \
 
 # Live Wallpapers
 PRODUCT_PACKAGES += \
-    LiveWallpapers \
     LiveWallpapersPicker \
-    VisualizationWallpapers \
     librs_jni
 
 # Media
@@ -254,8 +220,7 @@ PRODUCT_PACKAGES += \
     qti-telephony-hidl-wrapper \
     qti_telephony_hidl_wrapper.xml \
     qti-telephony-utils \
-    qti_telephony_utils.xml \
-    tcmiface
+    qti_telephony_utils.xml
 
 # Telephony extension
 PRODUCT_PACKAGES += telephony-ext
@@ -286,10 +251,6 @@ PRODUCT_HOST_PACKAGES += \
 
 PRODUCT_PACKAGES_DEBUG += \
     update_engine_client
-
-# Vibrator
-PRODUCT_COPY_FILES += \
-    prebuilts/vndk/v30/arm64/arch-arm64-armv8-a/shared/vndk-core/android.hardware.vibrator-V1-ndk_platform.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.vibrator-V1-ndk_platform.so
 
 # Wifi
 PRODUCT_PACKAGES += \

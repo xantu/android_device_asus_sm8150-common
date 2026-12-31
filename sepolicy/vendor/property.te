@@ -16,9 +16,6 @@ type vendor_gps_prop, property_type;
 # Health
 type vendor_health_prop, property_type;
 
-# NFC
-type vendor_nfc_prop, property_type;
-
 # Storage
 type vendor_asus_storage_prop_2, property_type;
 type vendor_asus_storage_prop, property_type;

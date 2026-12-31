@@ -53,8 +53,13 @@ TARGET_NO_BOOTLOADER := true
 
 # A/B
 BOARD_AVB_ENABLE := true
+ZS630KL_ENFORCE_AVB ?= false
+ifeq ($(ZS630KL_ENFORCE_AVB),false)
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --set_hashtree_disabled_flag
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 2
+else ifneq ($(ZS630KL_ENFORCE_AVB),true)
+$(error ZS630KL_ENFORCE_AVB must be true or false)
+endif
 
 # ANT+
 BOARD_ANT_WIRELESS_DEVICE := "qualcomm-hidl"
@@ -71,6 +76,7 @@ QCOM_BT_USE_BTNV := true
 BUILD_BROKEN_CLANG_PROPERTY := true
 BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+BUILD_BROKEN_VINTF_PRODUCT_COPY_FILES := true
 BUILD_BROKEN_ENFORCE_SYSPROP_OWNER := true
 BUILD_BROKEN_INCORRECT_PARTITION_IMAGES := true
 BUILD_BROKEN_VENDOR_PROPERTY_NAMESPACE := true
@@ -133,43 +139,10 @@ TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_COMPILE_WITH_MSM_KERNEL := true
 BOARD_KERNEL_SEPARATED_DTBO := true
-TARGET_KERNEL_CLANG_COMPILE := true
-TARGET_KERNEL_CLANG_VERSION := r416183b
-TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/kernel/$(HOST_PREBUILT_TAG)/clang-$(TARGET_KERNEL_CLANG_VERSION)
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_BOOT_HEADER_VERSION := 2
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_KERNEL_IMAGE_NAME := Image
-
-# Kernel modules  Audio
-TARGET_MODULE_ALIASES := \
-    adsp_loader_dlkm.ko:audio_adsp_loader.ko \
-    apr_dlkm.ko:audio_apr.ko \
-    hdmi_dlkm.ko:audio_hdmi.ko \
-    machine_dlkm.ko:audio_machine_msmnile.ko \
-    mbhc_dlkm.ko:audio_mbhc.ko \
-    native_dlkm.ko:audio_native.ko \
-    pinctrl_wcd_dlkm.ko:audio_pinctrl_wcd.ko \
-    platform_dlkm.ko:audio_platform.ko \
-    q6_dlkm.ko:audio_q6.ko \
-    q6_notifier_dlkm.ko:audio_q6_notifier.ko \
-    q6_pdr_dlkm.ko:audio_q6_pdr.ko \
-    snd-soc-tfa9874.ko:audio_tfa9874.ko \
-    stub_dlkm.ko:audio_stub.ko \
-    swr_ctrl_dlkm.ko:audio_swr_ctrl.ko \
-    swr_dlkm.ko:audio_swr.ko \
-    usf_dlkm.ko:audio_usf.ko \
-    wcd_core_dlkm.ko:audio_wcd_core.ko \
-    wcd_spi_dlkm.ko:audio_wcd_spi.ko \
-    wcd9xxx_dlkm.ko:audio_wcd9xxx.ko \
-    wcd934x_dlkm.ko:audio_wcd934x.ko \
-    wcd9360_dlkm.ko:audio_wcd9360.ko \
-    wglink_dlkm.ko:audio_wglink.ko \
-    wsa881x_dlkm.ko:audio_wsa881x.ko
-
-# Kernel modules - WLAN
-TARGET_MODULE_ALIASES += \
-    wlan.ko:qca_cld3_wlan.ko
 
 # Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
@@ -195,7 +168,6 @@ TARGET_USERIMAGES_USE_F2FS := true
 TARGET_USES_MKE2FS := true
 
 # Sepolicy
-include vendor/omni/sepolicy/sepolicy.mk
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 
