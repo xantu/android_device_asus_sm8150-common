@@ -80,9 +80,8 @@ PRODUCT_PACKAGES += \
 
 # Boot control
 PRODUCT_PACKAGES += \
-    android.hardware.boot@1.1-impl-qti \
-    android.hardware.boot@1.1-impl-qti.recovery \
-    android.hardware.boot@1.1-service
+    android.hardware.boot-service.asus_msmnile \
+    android.hardware.boot-service.asus_msmnile.recovery
 
 PRODUCT_PACKAGES_DEBUG += \
     bootctl
